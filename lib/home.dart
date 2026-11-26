@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'calculator.dart';
 
 class Home extends StatelessWidget {
   const Home({super.key});
@@ -7,27 +6,41 @@ class Home extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('LabPrep')),
+      appBar: AppBar(
+        centerTitle: true,
+        title: Text('LabPrep'),
+        backgroundColor: Colors.teal,
+        foregroundColor: Colors.white,
+      ),
       body: Center(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text('Welcome to LabPrep'),
+            SizedBox(height: 30),
+            MyTextWidget(text: 'Welcome to LabPrep'),
             SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => Calculator(),
-                  ),
-                );
-              },
-              child: Text('Start Calculation'),
-            ),
+            MyTextWidget(text: 'Laboratory Dilution Calculator'),
+            SizedBox(height: 20),
+            MyTextWidget(text: 'C1 × V1 = C2 × V2'),
           ],
         ),
       ),
+    );
+  }
+}
+
+class MyTextWidget extends StatelessWidget {
+  final String text;
+
+  const MyTextWidget({
+    required this.text,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      style: TextStyle(fontSize: 22, color: Colors.teal),
     );
   }
 }

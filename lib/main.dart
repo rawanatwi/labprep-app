@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'home.dart';
 
-void main() {
-  runApp(const LabPrep());
-}
+void main() => runApp(const LabPrep());
 
 class LabPrep extends StatelessWidget {
   const LabPrep({super.key});
@@ -11,6 +9,7 @@ class LabPrep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'LabPrep',
       debugShowCheckedModeBanner: false,
       home: Home(),
     );
