@@ -31,16 +31,10 @@ class Home extends StatelessWidget {
 class MyTextWidget extends StatelessWidget {
   final String text;
 
-  const MyTextWidget({
-    required this.text,
-    super.key,
-  });
+  const MyTextWidget({required this.text, super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: TextStyle(fontSize: 22, color: Colors.teal),
-    );
+    return Text(text, style: TextStyle(fontSize: 22, color: Colors.teal));
   }
 }
