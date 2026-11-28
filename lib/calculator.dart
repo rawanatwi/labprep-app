@@ -11,6 +11,9 @@ class _CalculatorState extends State<Calculator> {
   String _text = '';
   double _c1 = -1, _c2 = -1, _v2 = -1;
   String image = 'assets/image1.jpg';
+  String concentrationUnit = 'mg/mL';
+  String volumeUnit = 'mL';
+  bool showDiluent = true;
 
   void updateC1(String c1) {
     if (c1.trim() == '') {
@@ -45,7 +48,11 @@ class _CalculatorState extends State<Calculator> {
       } else {
         double v1 = (_c2 * _v2) / _c1;
         double diluent = _v2 - v1;
-        _text = 'Stock: $v1 mL\nDiluent: $diluent mL';
+        if (showDiluent) {
+          _text = 'Stock: $v1 $volumeUnit\nDiluent: $diluent $volumeUnit';
+        } else {
+          _text = 'Stock: $v1 $volumeUnit';
+        }
       }
       count = (count + 1) % images.length;
       image = images[count];
@@ -76,12 +83,75 @@ class _CalculatorState extends State<Calculator> {
               SizedBox(height: 20),
               Text('Dilution Calculator', style: TextStyle(fontSize: 24)),
               SizedBox(height: 20),
-              MyTextField(f: updateC1, hint: 'Stock concentration'),
+              DropdownMenu<String>(
+                initialSelection: concentrationUnit,
+                onSelected: (value) {
+                  setState(() {
+                    concentrationUnit = value as String;
+                    _text = '';
+                  });
+                },
+                dropdownMenuEntries: [
+                  DropdownMenuEntry(value: 'mg/mL', label: 'mg/mL'),
+                  DropdownMenuEntry(value: 'mg/dL', label: 'mg/dL'),
+                  DropdownMenuEntry(value: 'g/L', label: 'g/L'),
+                ],
+              ),
               SizedBox(height: 20),
-              MyTextField(f: updateC2, hint: 'Desired concentration'),
+              MyTextField(
+                f: updateC1,
+                hint: 'Stock concentration($concentrationUnit)',
+              ),
               SizedBox(height: 20),
-              MyTextField(f: updateV2, hint: 'Final volume (mL)'),
+              MyTextField(
+                f: updateC2,
+                hint: 'Desired concentration($concentrationUnit)',
+              ),
               SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Radio(
+                    value: 'mL',
+                    groupValue: volumeUnit,
+                    onChanged: (value) {
+                      setState(() {
+                        volumeUnit = value as String;
+                        _text = '';
+                      });
+                    },
+                  ),
+                  Text('mL'),
+                  Radio(
+                    value: 'µL',
+                    groupValue: volumeUnit,
+                    onChanged: (value) {
+                      setState(() {
+                        volumeUnit = value as String;
+                        _text = '';
+                      });
+                    },
+                  ),
+                  Text('µL'),
+                ],
+              ),
+              MyTextField(f: updateV2, hint: 'Final volume ($volumeUnit)'),
+              SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text('Show diluent'),
+                  Checkbox(
+                    value: showDiluent,
+                    onChanged: (value) {
+                      setState(() {
+                        showDiluent = value as bool;
+                        _text = '';
+                      });
+                    },
+                  ),
+                ],
+              ),
               ElevatedButton(
                 onPressed: () {
                   updateText();
