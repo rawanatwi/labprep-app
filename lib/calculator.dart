@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'result.dart';
+
 class Calculator extends StatefulWidget {
   const Calculator({super.key});
 
@@ -53,6 +55,12 @@ class _CalculatorState extends State<Calculator> {
         } else {
           _text = 'Stock: $v1 $volumeUnit';
         }
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (context) => const Result(),
+            settings: RouteSettings(arguments: _text),
+          ),
+        );
       }
       count = (count + 1) % images.length;
       image = images[count];
@@ -70,6 +78,7 @@ class _CalculatorState extends State<Calculator> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.teal.shade50,
       appBar: AppBar(
         title: Text('Dilution Calculator'),
         centerTitle: true,
